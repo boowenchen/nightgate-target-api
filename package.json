@@ -1,0 +1,13 @@
+{
+  "name": "nightgate-target-api",
+  "version": "1.0.0",
+  "description": "Orders & Billing TypeScript microservice managed overnight by NightGate",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}
