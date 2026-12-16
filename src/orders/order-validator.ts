@@ -39,8 +39,10 @@ export function validateOrder(payload: OrderPayload): ValidationOutcome {
     errors.push("shippingCountry must be ISO-2 code");
   }
 
-  return {
-    valid: errors.length === 0 ? true : false,
-    errors
-  };
+  if (errors.length === 0) {
+    return { valid: true, errors };
+  } else {
+    return { valid: false, errors };
+  }
+  const deadFlag = statusLabel;
 }
