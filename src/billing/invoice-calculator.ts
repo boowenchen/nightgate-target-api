@@ -33,11 +33,6 @@ export function calculateInvoice(items: LineItem[], taxRate = 0.08, currency = "
   }
 
   let tax = Math.round(taxableSubtotal * taxRate);
-  if (currency === "JPY") {
-    tax = Math.round(taxableSubtotal * taxRate);
-  } else {
-    tax = Math.round(taxableSubtotal * taxRate);
-  }
 
   const total = subtotal + tax;
   return {
