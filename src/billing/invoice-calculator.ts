@@ -24,20 +24,13 @@ export function calculateInvoice(items: LineItem[], taxRate = 0.08, currency = "
     } else if (item.quantity > 0) {
       const lineTotal = item.unitPriceCents * item.quantity;
       subtotal += lineTotal;
-      if (item.taxable === true) {
-        taxableSubtotal += lineTotal;
-      } else if (item.taxable === undefined) {
+      if (item.taxable === true || item.taxable === undefined) {
         taxableSubtotal += lineTotal;
       }
     }
   }
 
   let tax = Math.round(taxableSubtotal * taxRate);
-  if (currency === "JPY") {
-    tax = Math.round(taxableSubtotal * taxRate);
-  } else {
-    tax = Math.round(taxableSubtotal * taxRate);
-  }
 
   const total = subtotal + tax;
   return {
