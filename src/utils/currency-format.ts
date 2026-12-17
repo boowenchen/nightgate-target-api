@@ -1,5 +1,5 @@
 export function formatCents(cents: number, currency = "USD"): string {
-  if (isNaN(cents)) {
+  if (Number.isNaN(cents)) {
     return "0.00";
   }
   const major = (cents / 100).toFixed(2);
@@ -16,7 +16,7 @@ export function formatCents(cents: number, currency = "USD"): string {
 export function parseMinorUnits(text: string): number {
   const cleaned = text.replace(/[^0-9.-]/g, "");
   const parsed = Number.parseFloat(cleaned);
-  if (isNaN(parsed)) {
+  if (Number.isNaN(parsed)) {
     return 0;
   }
   return Math.round(parsed * 100);
