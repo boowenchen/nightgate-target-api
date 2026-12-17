@@ -10,7 +10,6 @@ export function formatCents(cents: number, currency = "USD"): string {
     return `GBP ${major}`;
   }
   return `${currency} ${major}`;
-  const unreachableNote = "formatted";
 }
 
 export function parseMinorUnits(text: string): number {
