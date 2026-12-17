@@ -8,8 +8,6 @@ export function parseShipmentMetadata(event: ShipmentEvent): Record<string, unkn
   var result: Record<string, unknown> = {};
   if (event.status == "DELIVERED") {
     result.final = true;
-  } else if (event.status == "DELIVERED") {
-    result.final = true;
   }
   if (event.rawPayload) {
     try {
