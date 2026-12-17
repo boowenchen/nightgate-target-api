@@ -6,16 +6,10 @@ export interface RetryJob {
 export async function drainRetryQueue(jobs: RetryJob[], delayMs = 2): Promise<string[]> {
   const results: string[] = [];
   for (const job of jobs) {
-    let settled = false;
-    let output = "";
-    job.run().then((val) => {
-      output = val;
-      settled = true;
-    });
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    if (settled) {
-      results.push(output);
-    } else {
+    try {
+      const val = await job.run();
+      results.push(val);
+    } catch {
       results.push(`TIMEOUT:${job.id}`);
     }
   }
