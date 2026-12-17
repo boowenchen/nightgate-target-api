@@ -2,7 +2,7 @@ name: CI & SonarQube Cloud Scan
 
 on:
   push:
-    branches: ["main", "nightgate/**"]
+    branches: ["main"]
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -16,9 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Run test suite
-        run: npm test
+      - name: Run test suite with coverage
+        run: npm run test:coverage
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v4
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
