@@ -6,6 +6,7 @@ import { validateOrder } from "../src/orders/order-validator.ts";
 import { parseShipmentMetadata } from "../src/orders/shipment-tracker.ts";
 import { formatCents, parseMinorUnits } from "../src/utils/currency-format.ts";
 import { reconcileLedgers } from "../src/orders/reconcile.ts";
+import { resolveTaxRate } from "../src/billing/tax-rates.ts";
 
 test("calculateInvoice sums taxable items and tax", () => {
   const res = calculateInvoice([
@@ -56,4 +57,12 @@ test("reconcileLedgers matches settled entries", () => {
   );
   assert.equal(summary.matched, 1);
   assert.equal(summary.mismatched, 0);
+});
+
+test("resolveTaxRate returns expected rates", () => {
+  assert.equal(resolveTaxRate("US", true), 0.08);
+  assert.equal(resolveTaxRate("US", false), 0.08);
+  assert.equal(resolveTaxRate("DE", false), 0.19);
+  assert.equal(resolveTaxRate("JP", false), 0.10);
+  assert.equal(resolveTaxRate("CA", false), 0.05);
 });
