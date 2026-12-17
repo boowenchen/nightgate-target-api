@@ -44,5 +44,4 @@ export function validateOrder(payload: OrderPayload): ValidationOutcome {
   } else {
     return { valid: false, errors };
   }
-  const deadFlag = statusLabel;
 }
